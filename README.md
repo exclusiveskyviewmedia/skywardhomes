@@ -4,7 +4,7 @@ Static site. No build step. Clean URLs: `/`, `/about/`, `/services/`, `/abuja/`,
 
 ## Deploy
 **GitHub Pages:** push this folder to a repo, Settings > Pages > deploy from branch (root). The `CNAME` file sets the domain. Turn on "Enforce HTTPS".
-**Netlify / Cloudflare Pages:** connect the repo (no build command, publish directory `/`). `_headers` and `_redirects` are picked up automatically (www redirects to the non-www domain).
+**Netlify / Cloudflare Pages:** connect the repo (no build command, publish directory `/`). `_headers` is picked up automatically. There is deliberately no `_redirects` file (Cloudflare rejects the www rule). To send www to the main domain, use Cloudflare Rules > Redirect Rules.
 
 ## DNS (at your .ng registrar)
 - GitHub Pages: A records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` and a CNAME `www` to `YOUR-USERNAME.github.io`.
@@ -33,3 +33,6 @@ Unique titles and meta descriptions, canonical URLs, hreflang en-NG, Open Graph 
 
 ## Abuja and Kaduna pages
 `/abuja/` and `/kaduna/` are the exact Meta ad landing pages (same sections, copy, forms and WhatsApp redirects) built inside the website, with the site header, menu and footer around them, plus full SEO tags and structured data. Point your Meta ads at these two URLs.
+
+## Meta Pixel and tracking
+The pixel (ID 4743578369234303) is installed on every page. `assets/track.js` records page views, scrolling, time on page, button clicks, form steps and WhatsApp clicks. See `TRACKING-MAP.md` for every event on every page.

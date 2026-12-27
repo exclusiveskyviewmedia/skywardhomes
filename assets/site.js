@@ -18,7 +18,7 @@ var msg='Hello Skyward Homes '+b+'! I just filled your website form.\n\nName: '+
 var url='https://wa.me/'+KD+'?text='+encodeURIComponent(msg);
 var btn=$('send');busy=true;btn.disabled=true;btn.textContent='Sending...';
 fetch(FORM,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:n,phone:p,email:e,interest:i,branch:b,message:m,_subject:'New Skyward Homes website enquiry ('+b+'): '+n,source:'Skyward Homes website'})})
-.then(function(r){if(!r.ok)throw 0;try{if(window.fbq)fbq('track','Lead')}catch(x){}
+.then(function(r){if(!r.ok)throw 0;try{if(window.fbq)fbq('track','Lead',window.__leadParams?window.__leadParams():{})}catch(x){}
 close();thankYou(n.split(' ')[0],url,b);
 ['name','phone','email','msg'].forEach(function(k){$(k).value=''});$('interest').value='';$('branch').value=''})
 .catch(function(){err.textContent='Something went wrong. Check your connection and try again.'})
