@@ -1,6 +1,6 @@
 (function(){
 var P='';
-var GROUP="https://chat.whatsapp.com/JRb1uQlUk7l7osdByXbQnd?s=cl&p=a&mlu=4&ilr=4&iam=2",KD="2349063897304",FORM="https://formspree.io/f/mdeznkez",SECS=7,last=null,busy=false;
+var GROUP="https://chat.whatsapp.com/JRb1uQlUk7l7osdByXbQnd?s=cl&p=a&mlu=4&ilr=4&iam=2",KD="2349024749976",FORM="https://formspree.io/f/mdeznkez",SECS=7,last=null,busy=false;
 function $(i){return document.getElementById(P+i)}
 function val(i){return($(i).value||'').trim()}
 function open(t){if(!$('ov'))return;last=document.activeElement;if(t){if(t.dataset.interest)$('interest').value=t.dataset.interest;if(t.dataset.branch)$('branch').value=t.dataset.branch}
@@ -15,7 +15,7 @@ if(!/^\S+@\S+\.\S+$/.test(e)){err.textContent='Please enter a valid email addres
 if(!i){err.textContent='Please choose what you need.';return}
 if(!b){err.textContent='Please choose a branch.';return}
 var msg='Hello Skyward Homes '+b+'! I just filled your website form.\n\nName: '+n+'\nPhone: '+p+'\nEmail: '+e+'\nI need: '+i+(m?'\nNote: '+m:'')+'\n\nPlease assist me.';
-var url=b==='Kaduna'?'https://wa.me/'+KD+'?text='+encodeURIComponent(msg):GROUP;
+var url='https://wa.me/'+KD+'?text='+encodeURIComponent(msg);
 var btn=$('send');busy=true;btn.disabled=true;btn.textContent='Sending...';
 fetch(FORM,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:n,phone:p,email:e,interest:i,branch:b,message:m,_subject:'New Skyward Homes website enquiry ('+b+'): '+n,source:'Skyward Homes website'})})
 .then(function(r){if(!r.ok)throw 0;try{if(window.fbq)fbq('track','Lead')}catch(x){}
@@ -26,8 +26,8 @@ close();thankYou(n.split(' ')[0],url,b);
 }
 function thankYou(n,url,b){
 var s=SECS,fg=$('fg');$('tyname').textContent=n||'friend';$('go').href=url;
-$('tytxt').textContent=b==='Kaduna'?'You will be redirected to the WhatsApp DM of one of our representatives, who will attend to you immediately.':'A representative will reach out very soon. While you wait, you will be taken to our house hunting WhatsApp group where we post available homes every day.';
-$('go').textContent=b==='Kaduna'?'Chat with our representative now':'Join our house hunting WhatsApp Group now';
+$('tytxt').textContent='You will be redirected to the WhatsApp DM of one of our representatives, who will attend to you immediately.';
+$('go').textContent='Chat with our representative now';
 $('ty').classList.add('open');document.body.style.overflow='hidden';
 function paint(){$('cd').textContent=s;$('cd2').textContent=s;fg.style.strokeDashoffset=314*(1-s/SECS)}
 paint();var iv=setInterval(function(){s--;paint();if(s<=0){clearInterval(iv);window.location.href=url}},1000);
